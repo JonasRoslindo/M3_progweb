@@ -17,8 +17,6 @@ app.get('/api', (req, res) => {
 
 // Rotas
 app.use('/api/auth', authRoutes)
-
-app.use('/api/auth', authRoutes)
 app.use('/api/vendas', vendasRoutes)
 
 // Rota não encontrada

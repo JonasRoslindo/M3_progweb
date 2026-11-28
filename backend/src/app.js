@@ -1,6 +1,7 @@
 import express from 'express'
 import cors from 'cors'
 import tratarErros from './middlewares/tratarErros.js'
+import authRoutes from './routes/authRoutes.js'
 
 const app = express()
 
@@ -13,7 +14,8 @@ app.get('/api', (req, res) => {
   res.json({ mensagem: 'API funcionando' })
 })
 
-// Rotas (vamos adicionar nos próximos passos)
+// Rotas
+app.use('/api/auth', authRoutes)
 
 // Rota não encontrada
 app.use((req, res) => {

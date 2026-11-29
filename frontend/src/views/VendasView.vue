@@ -3,6 +3,7 @@ import { ref, onMounted } from 'vue'
 import { useRouter, useRoute, RouterLink } from 'vue-router'
 import { requisicao } from '../services/api.js'
 import { obterUsuario, limparSessao } from '../services/auth.js'
+import { formatarValor, formatarData } from '../utils/formatar.js'
 
 const router = useRouter()
 const route = useRoute()
@@ -37,15 +38,6 @@ async function carregarVendas() {
 function sair() {
   limparSessao()
   router.push('/login')
-}
-
-function formatarValor(valor) {
-  return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-}
-
-function formatarData(data) {
-  const [ano, mes, dia] = data.split('-')
-  return `${dia}/${mes}/${ano}`
 }
 
 onMounted(carregarVendas)

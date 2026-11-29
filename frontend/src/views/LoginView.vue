@@ -51,21 +51,23 @@ async function entrar() {
 </script>
 
 <template>
-  <main>
-    <h1>Gestão de Vendas</h1>
+  <main class="pagina-login">
+    <div class="cartao">
+      <h1>Gestão de Vendas</h1>
 
-    <form @submit.prevent="entrar" novalidate>
-      <label for="email">E-mail</label>
-      <input id="email" v-model="email" type="email" />
+      <form class="formulario" @submit.prevent="entrar" novalidate>
+        <label for="email">E-mail</label>
+        <input id="email" v-model="email" type="email" placeholder="seu@email.com" />
 
-      <label for="senha">Senha</label>
-      <input id="senha" v-model="senha" type="password" />
+        <label for="senha">Senha</label>
+        <input id="senha" v-model="senha" type="password" placeholder="Sua senha" />
 
-      <p v-if="erro">{{ erro }}</p>
+        <p v-if="erro" class="mensagem mensagem-erro">{{ erro }}</p>
 
-      <button type="submit" :disabled="carregando">
-        {{ carregando ? 'Entrando...' : 'Entrar' }}
-      </button>
-    </form>
+        <button type="submit" class="botao" :disabled="carregando">
+          {{ carregando ? 'Entrando...' : 'Entrar' }}
+        </button>
+      </form>
+    </div>
   </main>
 </template>

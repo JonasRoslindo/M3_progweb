@@ -44,48 +44,52 @@ onMounted(carregarVendas)
 </script>
 
 <template>
-  <main>
-    <header>
+  <main class="container">
+    <header class="topo">
       <h1>Vendas</h1>
-      <div>
-        <span>{{ usuario.nome }} ({{ usuario.papel }})</span>
-        <button @click="sair">Sair</button>
+      <div class="usuario-logado">
+        <span>{{ usuario.nome }}</span>
+        <span class="etiqueta">{{ usuario.papel }}</span>
+        <button class="botao botao-secundario" @click="sair">Sair</button>
       </div>
     </header>
 
-    <p v-if="aviso">{{ aviso }}</p>
+    <p v-if="aviso" class="mensagem mensagem-aviso">{{ aviso }}</p>
 
-    <!-- Estados: carregando, erro, vazio, lista -->
-    <p v-if="carregando">Carregando vendas...</p>
+    <div class="cartao">
+      <p v-if="carregando" class="mensagem-info">Carregando vendas...</p>
 
-    <div v-else-if="erro">
-      <p>{{ erro }}</p>
-      <button @click="carregarVendas">Tentar novamente</button>
+      <div v-else-if="erro">
+        <p class="mensagem mensagem-erro">{{ erro }}</p>
+        <button class="botao" @click="carregarVendas">Tentar novamente</button>
+      </div>
+
+      <p v-else-if="vendas.length === 0" class="mensagem-info">Nenhuma venda encontrada.</p>
+
+      <div v-else class="tabela-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th class="numero">Valor</th>
+              <th>Data</th>
+              <th v-if="usuario.papel === 'admin'">Vendedor</th>
+              <th v-if="usuario.papel === 'admin'">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="venda in vendas" :key="venda.id">
+              <td>{{ venda.cliente }}</td>
+              <td class="numero">{{ formatarValor(venda.valor) }}</td>
+              <td>{{ formatarData(venda.data) }}</td>
+              <td v-if="usuario.papel === 'admin'">{{ venda.vendedor }}</td>
+              <td v-if="usuario.papel === 'admin'">
+                <RouterLink :to="`/vendas/${venda.id}`">Ver detalhes</RouterLink>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-
-    <p v-else-if="vendas.length === 0">Nenhuma venda encontrada.</p>
-
-    <table v-else>
-      <thead>
-        <tr>
-          <th>Cliente</th>
-          <th>Valor</th>
-          <th>Data</th>
-          <th v-if="usuario.papel === 'admin'">Vendedor</th>
-          <th v-if="usuario.papel === 'admin'">Ações</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="venda in vendas" :key="venda.id">
-          <td>{{ venda.cliente }}</td>
-          <td>{{ formatarValor(venda.valor) }}</td>
-          <td>{{ formatarData(venda.data) }}</td>
-          <td v-if="usuario.papel === 'admin'">{{ venda.vendedor }}</td>
-          <td v-if="usuario.papel === 'admin'">
-            <RouterLink :to="`/vendas/${venda.id}`">Ver detalhes</RouterLink>
-          </td>
-        </tr>
-      </tbody>
-    </table>
   </main>
 </template>

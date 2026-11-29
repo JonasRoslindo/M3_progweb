@@ -35,27 +35,42 @@ onMounted(carregarVenda)
 </script>
 
 <template>
-  <main>
-    <RouterLink to="/vendas">← Voltar para vendas</RouterLink>
+  <main class="container">
+    <RouterLink to="/vendas" class="link-voltar">← Voltar para vendas</RouterLink>
 
     <h1>Detalhes da venda</h1>
 
-    <p v-if="carregando">Carregando...</p>
+    <p v-if="carregando" class="mensagem-info">Carregando...</p>
 
-    <p v-else-if="erro">{{ erro }}</p>
+    <p v-else-if="erro" class="mensagem mensagem-erro">{{ erro }}</p>
 
-    <div v-else>
-      <section>
+    <div v-else class="detalhes">
+      <section class="cartao">
         <h2>Venda #{{ venda.id }}</h2>
-        <p><strong>Cliente:</strong> {{ venda.cliente }}</p>
-        <p><strong>Valor:</strong> {{ formatarValor(venda.valor) }}</p>
-        <p><strong>Data:</strong> {{ formatarData(venda.data) }}</p>
+        <div class="campo">
+          <span>Cliente</span>
+          <strong>{{ venda.cliente }}</strong>
+        </div>
+        <div class="campo">
+          <span>Valor</span>
+          <strong>{{ formatarValor(venda.valor) }}</strong>
+        </div>
+        <div class="campo">
+          <span>Data</span>
+          <strong>{{ formatarData(venda.data) }}</strong>
+        </div>
       </section>
 
-      <section>
+      <section class="cartao">
         <h2>Vendedor responsável</h2>
-        <p><strong>Nome:</strong> {{ venda.vendedor.nome }}</p>
-        <p><strong>E-mail:</strong> {{ venda.vendedor.email }}</p>
+        <div class="campo">
+          <span>Nome</span>
+          <strong>{{ venda.vendedor.nome }}</strong>
+        </div>
+        <div class="campo">
+          <span>E-mail</span>
+          <strong>{{ venda.vendedor.email }}</strong>
+        </div>
       </section>
     </div>
   </main>

@@ -1,23 +1,57 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
+import LoginView from '../views/LoginView.vue'
+import VendasView from '../views/VendasView.vue'
+import VendaDetalheView from '../views/VendaDetalheView.vue'
+import { obterToken, obterUsuario } from '../services/auth.js'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
+    { path: '/', redirect: '/vendas' },
     {
-      path: '/',
-      name: 'home',
-      component: HomeView,
+      path: '/login',
+      name: 'login',
+      component: LoginView
     },
     {
-      path: '/about',
-      name: 'about',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
-      component: () => import('../views/AboutView.vue'),
+      path: '/vendas',
+      name: 'vendas',
+      component: VendasView,
+      meta: { papeis: ['vendedor', 'admin'] }
     },
-  ],
+    {
+      path: '/vendas/:id',
+      name: 'venda-detalhe',
+      component: VendaDetalheView,
+      meta: { papeis: ['admin'] }
+    }
+  ]
+})
+
+// Guarda de navegação: roda antes de toda troca de tela
+router.beforeEach((to) => {
+  const papeisPermitidos = to.meta.papeis
+
+  // 1. Rota sem "papeis" no meta é pública (login)
+  if (!papeisPermitidos) {
+    return true
+  }
+
+  // 2. Rota protegida sem login → vai para o login
+  const token = obterToken()
+  const usuario = obterUsuario()
+
+  if (!token || !usuario) {
+    return '/login'
+  }
+
+  // 3. Logado, mas sem o papel necessário → volta para a lista com aviso
+  if (!papeisPermitidos.includes(usuario.papel)) {
+    return { path: '/vendas', query: { aviso: 'acesso-negado' } }
+  }
+
+  // 4. Tudo certo → deixa entrar
+  return true
 })
 
 export default router

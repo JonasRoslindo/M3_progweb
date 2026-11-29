@@ -7,6 +7,8 @@ async function seed() {
     // Limpa as tabelas (vendas primeiro por causa da chave estrangeira)
     await pool.query('DELETE FROM vendas')
     await pool.query('DELETE FROM usuarios')
+    await pool.query('ALTER TABLE vendas AUTO_INCREMENT = 1')
+    await pool.query('ALTER TABLE usuarios AUTO_INCREMENT = 1')
 
     // Gera o hash da senha de cada usuário
     const senhaAdmin = await bcrypt.hash('admin123', 10)

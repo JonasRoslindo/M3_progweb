@@ -24,7 +24,8 @@ const router = createRouter({
       name: 'venda-detalhe',
       component: VendaDetalheView,
       meta: { papeis: ['admin'] }
-    }
+    },
+    { path: '/:pathMatch(.*)*', redirect: '/login' },    //rota coringa, redireciona para a tela de login
   ]
 })
 

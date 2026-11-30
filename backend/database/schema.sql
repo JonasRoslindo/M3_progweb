@@ -18,7 +18,3 @@ CREATE TABLE vendas (
   vendedor_id  INT           NOT NULL,
   FOREIGN KEY (vendedor_id) REFERENCES usuarios(id)
 );
-
-USE gestao_vendas;
-SELECT id, nome, email, papel, senha_hash FROM usuarios;
-SELECT * FROM vendas;

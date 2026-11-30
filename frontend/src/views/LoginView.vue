@@ -14,7 +14,7 @@ const carregando = ref(false)
 async function entrar() {
   erro.value = ''
 
-  // 1. Validação básica dos campos
+  // Validação básica dos campos
   if (!email.value || !senha.value) {
     erro.value = 'Preencha e-mail e senha.'
     return
@@ -28,13 +28,13 @@ async function entrar() {
   carregando.value = true
 
   try {
-    // 2. Chama a API de login
+    // Chama a API de login
     const dados = await requisicao('/auth/login', {
       method: 'POST',
       body: JSON.stringify({ email: email.value, senha: senha.value })
     })
 
-    // 3. Guarda o token e o usuário e vai para a lista
+    // Guarda o token e o usuário e vai para a lista
     salvarSessao(dados.token, dados.usuario)
     router.push('/vendas')
   } catch (e) {

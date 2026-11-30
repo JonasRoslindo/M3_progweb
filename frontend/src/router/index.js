@@ -32,12 +32,12 @@ const router = createRouter({
 router.beforeEach((to) => {
   const papeisPermitidos = to.meta.papeis
 
-  // 1. Rota sem "papeis" no meta é pública (login)
+  // Rota sem papeis no meta é pública (login)
   if (!papeisPermitidos) {
     return true
   }
 
-  // 2. Rota protegida sem login → vai para o login
+  // Rota protegida sem login, vai para o login
   const token = obterToken()
   const usuario = obterUsuario()
 
@@ -45,12 +45,12 @@ router.beforeEach((to) => {
     return '/login'
   }
 
-  // 3. Logado, mas sem o papel necessário → volta para a lista com aviso
+  // Logado, mas sem o papel necessário, volta para a lista com aviso
   if (!papeisPermitidos.includes(usuario.papel)) {
     return { path: '/vendas', query: { aviso: 'acesso-negado' } }
   }
 
-  // 4. Tudo certo → deixa entrar
+  // Tudo certo e deixa entrar
   return true
 })
 

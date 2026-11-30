@@ -1,6 +1,6 @@
 import pool from '../config/db.js'
 
-// GET /api/vendas → vendedor vê as próprias, admin vê todas
+// GET /api/vendas - vendedor vê as próprias, admin vê todas
 export async function listarVendas(req, res) {
   const { id, papel } = req.usuario
 

@@ -2,8 +2,9 @@ import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import pool from '../config/db.js'
 
+// Pega
 export async function login(req, res) {
-  const { email, senha } = req.body || {}
+  const { email, senha } = req.body || {} //chaves para evitar que dê erro
 
   // Validação (os dois campos são obrigatórios)
   if (!email || !senha) {
@@ -22,7 +23,7 @@ export async function login(req, res) {
     return res.status(401).json({ mensagem: 'E-mail ou senha inválidos' })
   }
 
-  // Compara a senha digitada com o hash salvo
+  // A senha digitada vira um hash novo e é comparada com o hash salvo
   const senhaCorreta = await bcrypt.compare(senha, usuario.senha_hash)
 
   // Senha errada  gera mesmo 401 genérico
@@ -37,7 +38,7 @@ export async function login(req, res) {
     { expiresIn: process.env.JWT_EXPIRES_IN }
   )
 
-  // Responde sem o hash da senha
+  // Responde sem o hash da senha, com token e dados seguro do usuário. O Hash ão pode ser revelado no front, pois é usado só no backend
   res.json({
     token,
     usuario: { id: usuario.id, nome: usuario.nome, papel: usuario.papel }

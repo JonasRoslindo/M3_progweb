@@ -6,6 +6,7 @@ import { salvarSessao } from '../services/auth.js'
 
 const router = useRouter()
 
+//ref é a variável reativa que não precisa recarregar página para alterar seu valor
 const email = ref('')
 const senha = ref('')
 const erro = ref('')
@@ -38,7 +39,7 @@ async function entrar() {
     salvarSessao(dados.token, dados.usuario)
     router.push('/vendas')
   } catch (e) {
-    // 4. Mostra o erro
+    // Mostra o erro
     if (e.status === 401) {
       erro.value = 'E-mail ou senha inválidos.'
     } else {

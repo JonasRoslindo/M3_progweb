@@ -31,7 +31,7 @@ async function carregarVenda() {
   }
 }
 
-onMounted(carregarVenda)
+onMounted(carregarVenda) //onMounted carrega os dados das vendas automaticamente
 </script>
 
 <template>

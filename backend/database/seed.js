@@ -10,7 +10,7 @@ async function seed() {
     await pool.query('ALTER TABLE vendas AUTO_INCREMENT = 1')
     await pool.query('ALTER TABLE usuarios AUTO_INCREMENT = 1')
 
-    // Gera o hash da senha de cada usuário
+    // Gera o hash a partir da senha de cada usuário, embaralhado em 1024x e o bcrypt gera o salt que é uma string aleatória para cada senha
     const senhaAdmin = await bcrypt.hash('admin123', 10)
     const senhaAna = await bcrypt.hash('ana123', 10)
     const senhaBruno = await bcrypt.hash('bruno123', 10)

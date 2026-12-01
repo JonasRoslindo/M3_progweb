@@ -13,7 +13,7 @@ const vendas = ref([])
 const carregando = ref(true)
 const erro = ref('')
 
-// Aviso vindo da guarda de navegação (vendedor tentou abrir detalhes)
+// Aviso vindo da guarda de navegação caso o vendedor tentar abrir detalhes)
 const aviso = ref('')
 if (route.query.aviso === 'acesso-negado') {
   aviso.value = 'Acesso negado: somente administradores podem ver os detalhes de uma venda.'

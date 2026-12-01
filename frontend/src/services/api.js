@@ -9,10 +9,10 @@ export async function requisicao(caminho, opcoes = {}) {
 
   const token = obterToken()
   if (token) {
-    cabecalhos.Authorization = `Bearer ${token}`
+    cabecalhos.Authorization = `Bearer ${token}` //Bearer é só uma palavra que indica que o que vem a seguir é o Token
   }
 
-  // Faz a requisição
+  // Faz a requisição, Fetch é o que faz a conexão do front como back
   const resposta = await fetch(URL_API + caminho, {
     ...opcoes,
     headers: cabecalhos

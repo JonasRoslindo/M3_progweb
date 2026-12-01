@@ -5,6 +5,7 @@ import VendaDetalheView from '../views/VendaDetalheView.vue'
 import { obterToken, obterUsuario } from '../services/auth.js'
 
 const router = createRouter({
+  //createWebHistory deixa a url mais limpa
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', redirect: '/vendas' },
